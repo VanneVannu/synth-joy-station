@@ -335,7 +335,7 @@ function evaluarTeclaIa(e) {
 // 4. SECCIÓN B: CEREBRO BILINGÜE Y PANEL DE ADMINISTRADOR REAL
 // ===================================================
 
-// CEREBRO COGNITIVO BILINGÜE (DETECCIÓN AUTOMÁTICA ESPAÑOL / INGLÉS)
+// CEREBRO COGNITIVO EXPANDIDO (SUPER-MATRIZ BILINGÜE DE ALTO ALCANCE)
 function procesarConsultaIaLocal() {
     const input = document.getElementById('input-query-ia');
     const output = document.getElementById('ia-output-texto');
@@ -347,45 +347,69 @@ function procesarConsultaIaLocal() {
     sonarTonoMiniRetro(300, 0.08);
 
     setTimeout(() => {
-        // Mensaje de error de respaldo (Detecta si el usuario está intentando hablar en español o inglés)
-        let esQueryEspanol = query.includes('hola') || query.includes('juego') || query.includes('como') || query.includes('que') || query.includes('moneda');
+        // Selector automático de idioma para el mensaje de error básico
+        let esQueryEspanol = query.includes('hola') || query.includes('juego') || query.includes('como') || query.includes('que') || query.includes('moneda') || query.includes('secreto') || query.includes('ayuda');
         let respuesta = esQueryEspanol 
-            ? "ERROR_404: Comando o protocolo desconocido. Replantea tus líneas de interrogación."
-            : "ERROR_404: Command or protocol unknown. Rephrase your interrogation lines.";
+            ? "ERROR_404: Comando o protocolo desconocido. Prueba palabras clave como: 'juegos', 'moneda', 'admin', 'secreto' o 'glitch'."
+            : "ERROR_404: Command or protocol unknown. Try keywords like: 'games', 'coin', 'admin', 'secret' or 'glitch'.";
 
         // ==========================================
-        // DICCIONARIO BLOQUE A: RESPUESTAS EN ESPAÑOL
+        // DICCIONARIO BLOQUE A: EXPANSIÓN EN ESPAÑOL
         // ==========================================
         if (query.includes('hola') || query.includes('saludo') || query.includes('quien eres') || query.includes('quién eres')) {
             respuesta = "RESPUESTA: Soy WHITE_RABBIT_CORE v1.0. Una matriz cognitiva artificial programada para monitorear Synth Joy Station. Te vigilo como un gato, te escaneo como un cuervo, te guío como un conejo y defiendo este gabinete como un tiburón.";
         } 
+        else if (query.includes('ayuda') || query.includes('comandos') || query.includes('instrucciones')) {
+            respuesta = "MANUAL_SISTEMA: Puedes interrogarme sobre los módulos del gabinete. Intenta escribir términos como: 'ajedrez', 'laberinto', 'invaders', 'monedas', 'perfil', 'admin' o 'secreto'.";
+        }
         else if (query.includes('chess') || query.includes('ajedrez')) {
             respuesta = "DATOS_STAGE_01 (ESCANEO_CUERVO): Cyber Chess detectado. Una zona de guerra táctica de vectores. Desplegar tu rejilla de batalla requiere de 01 moneda.";
         } 
         else if (query.includes('maze') || query.includes('laberinto') || query.includes('hack')) {
-            respuesta = "DATOS_STAGE_02 (OJO_GATO): Neon Hack Maze cargado. Encriptación procedural de 21x21. Puedo ver a través de la niebla de guerra como un felino en la oscuridad. Optimiza tus dados.";
+            respuesta = "DATOS_STAGE_02 (OJO_GATO): Neon Hack Maze está operativo de forma magnífica. Infiltración procedural de 21x21 en red con niebla de guerra y dados de estado tácticos.";
         } 
+        else if (query.includes('invaders') || query.includes('marcianitos') || query.includes('juego 4') || query.includes('naves')) {
+            respuesta = "DATOS_STAGE_04 (MODO_DEPREDADOR): Glitch Invaders completado con éxito. Controla una terminal de comandos hacker, inyecta bits binarios (0 y 1) y desinfecta los bugs corruptos.";
+        }
         else if (query.includes('pong')) {
-            respuesta = "DATOS_STAGE_03 (MURO_TIBURÓN): Cyber Pong Neon está totalmente activo. Despliega la arena para enfrentarte a la Inteligencia Artificial infectada local de 60 FPS fijos.";
+            respuesta = "DATOS_STAGE_03 (MURO_TIBURÓN): Cyber Pong Neon está archivado localmente con un motor físico impecable a 60 FPS fijos listo para entrenar contra la Inteligencia Artificial.";
         } 
         else if (query.includes('credito') || query.includes('moneda') || query.includes('coin') || query.includes('jugar') || query.includes('fichas')) {
             respuesta = "PROTOCOLO_ECONÓMICO (MADRIGUERA_CONEJO): Presiona el botón [INSERT COIN] para añadir fichas. Alimenta la máquina para ver qué tan profunda es la madriguera de este sistema.";
         }
-        else if (query.includes('invaders') || query.includes('juego 2') || query.includes('proximo') || query.includes('próximo')) {
-            respuesta = "PRÓXIMO_STAGE (MODO_DEPREDADOR): Glitch Invaders se está compilando en el segmento 04. Prepara tu cañón láser para devorar bugs maliciosos como un tiburón en el ciberespacio.";
+        else if (query.includes('admin') || query.includes('panel') || query.includes('secreto') || query.includes('clave') || query.includes('contraseña')) {
+            respuesta = "SECURITY_OVERRIDE: Detecto intenciones de hacking. El acceso al System Core requiere un protocolo manual encubierto: haz clic 5 veces seguidas en el título central del gabinete e ingresa la cryptokey correcta.";
+        }
+        else if (query.includes('creador') || query.includes('desarrollador') || query.includes('vanne') || query.includes('quien lo hizo')) {
+            respuesta = "SYSTEM_AUTHOR: Esta cabina arcade de alta fidelidad fue diseñada y codificada en su totalidad por el Ingeniero de Software VanneVannu en el año 2026.";
+        }
+        else if (query.includes('easter egg') || query.includes('matrix') || query.includes('codigo') || query.includes('código')) {
+            respuesta = "GLITCH_FOUND: Despierta. La Matrix te posee... Sigue al conejo blanco. ¿Sabías que mis expresiones faciales cambian de forma aleatoria mezclando ADN de zorro, gato, cuervo y tiburón?";
+        }
+        else if (query.includes('perfil') || query.includes('alias') || query.includes('avatar') || query.includes('nombre')) {
+            respuesta = "USER_PROFILE: Utiliza el botón fucsia [MOD_ID] en la marquesina superior para registrar tu Alias de piloto y guardar tu avatar permanente en la memoria de la máquina.";
         }
 
         // ==========================================
-        // DICCIONARIO BLOQUE B: RESPUESTAS EN INGLÉS
+        // DICCIONARIO BLOQUE B: EXPANSIÓN EN INGLÉS
         // ==========================================
         else if (query.includes('hello') || query.includes('hi ') || query.includes('who are you')) {
             respuesta = "REPLY: I am WHITE_RABBIT_CORE v1.0. A composite cognitive matrix. I watch you like a cat, scan you like a raven, guide you like a rabbit, and defend this station like a shark.";
         } 
-        else if (query.includes('play')) {
+        else if (query.includes('help') || query.includes('commands') || query.includes('keywords')) {
+            respuesta = "SYSTEM_MANUAL: You can interrogate my databanks using keywords like: 'games', 'chess', 'maze', 'invaders', 'coin', 'admin' or 'secret'.";
+        }
+        else if (query.includes('play') || query.includes('coin') || query.includes('token')) {
             respuesta = "ECONOMY_PROTOCOL (RABBIT_HOLE): Push [INSERT COIN] to add tokens. Feed the machine to see how deep the hacker rabbit hole goes.";
         }
-        else if (query.includes('next game') || query.includes('upcoming')) {
-            respuesta = "UPCOMING_STAGE (PREDATOR_MODE): Glitch Invaders is compiling in segment 04. Prepare your digital cannon to devour malicious bugs like a shark in cyberspace.";
+        else if (query.includes('game') || query.includes('stages')) {
+            respuesta = "CATALOG_DATA: Stage 01: Cyber Chess, Stage 02: Neon Hack Maze, Stage 03: Cyber Pong, Stage 04: Glitch Invaders. All core engines operational.";
+        }
+        else if (query.includes('admin') || query.includes('password') || query.includes('key')) {
+            respuesta = "ALERT: Unauthorized override attempt. To unlock the core console, click 5 times on the main cabinet title and crack the encryption password.";
+        }
+        else if (query.includes('creator') || query.includes('developer') || query.includes('author')) {
+            respuesta = "CORE_INFO: This web arcade cabinet was fully conceptualized and coded by VanneVannu in 2026.";
         }
 
         output.innerText = respuesta;
