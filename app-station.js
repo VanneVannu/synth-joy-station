@@ -368,8 +368,8 @@ function procesarConsultaIaLocal() {
         else if (query.includes('maze') || query.includes('laberinto') || query.includes('hack')) {
             respuesta = "DATOS_STAGE_02 (OJO_GATO): Neon Hack Maze está operativo de forma magnífica. Infiltración procedural de 21x21 en red con niebla de guerra y dados de estado tácticos.";
         } 
-        else if (query.includes('invaders') || query.includes('marcianitos') || query.includes('juego 4') || query.includes('naves')) {
-            respuesta = "DATOS_STAGE_04 (MODO_DEPREDADOR): Glitch Invaders completado con éxito. Controla una terminal de comandos hacker, inyecta bits binarios (0 y 1) y desinfecta los bugs corruptos.";
+        else if (query.includes('invaders') || query.includes('marcianitos') || query.includes('juego 4') || query.includes('naves') || query.includes('glitch')) {
+            respuesta = "DATOS_STAGE_04 (MODO_DEPREDADOR): ¡Glitch Invaders está en línea! Controla una terminal de comandos hacker, inyecta bits binarios (0 y 1) y desinfecta los bugs corruptos. ¡Derribar enemigos activa un escudo protector por 2.5 segundos!";
         }
         else if (query.includes('pong')) {
             respuesta = "DATOS_STAGE_03 (MURO_TIBURÓN): Cyber Pong Neon está archivado localmente con un motor físico impecable a 60 FPS fijos listo para entrenar contra la Inteligencia Artificial.";
@@ -378,10 +378,10 @@ function procesarConsultaIaLocal() {
             respuesta = "PROTOCOLO_ECONÓMICO (MADRIGUERA_CONEJO): Presiona el botón [INSERT COIN] para añadir fichas. Alimenta la máquina para ver qué tan profunda es la madriguera de este sistema.";
         }
         else if (query.includes('admin') || query.includes('panel') || query.includes('secreto') || query.includes('clave') || query.includes('contraseña')) {
-            respuesta = "SECURITY_OVERRIDE: Detecto intenciones de hacking. El acceso al System Core requiere un protocolo manual encubierto: haz clic 5 veces seguidas en el título central del gabinete e ingresa la cryptokey correcta.";
+            respuesta = "SECURITY_OVERRIDE: Detecto intenciones de hacking. El acceso al System Core requiere un protocolo manual encubierto: Solo el creador del sistema conoce como descifrarlo ;P ";
         }
         else if (query.includes('creador') || query.includes('desarrollador') || query.includes('vanne') || query.includes('quien lo hizo')) {
-            respuesta = "SYSTEM_AUTHOR: Esta cabina arcade de alta fidelidad fue diseñada y codificada en su totalidad por el Ingeniero de Software VanneVannu en el año 2026.";
+            respuesta = "SYSTEM_AUTHOR: Esta cabina arcade de alta fidelidad fue diseñada y codificada en su totalidad por el Ingeniero de Software VanneNavGal en el año 2026.";
         }
         else if (query.includes('easter egg') || query.includes('matrix') || query.includes('codigo') || query.includes('código')) {
             respuesta = "GLITCH_FOUND: Despierta. La Matrix te posee... Sigue al conejo blanco. ¿Sabías que mis expresiones faciales cambian de forma aleatoria mezclando ADN de zorro, gato, cuervo y tiburón?";
@@ -406,10 +406,10 @@ function procesarConsultaIaLocal() {
             respuesta = "CATALOG_DATA: Stage 01: Cyber Chess, Stage 02: Neon Hack Maze, Stage 03: Cyber Pong, Stage 04: Glitch Invaders. All core engines operational.";
         }
         else if (query.includes('admin') || query.includes('password') || query.includes('key')) {
-            respuesta = "ALERT: Unauthorized override attempt. To unlock the core console, click 5 times on the main cabinet title and crack the encryption password.";
+            respuesta = "ALERT: Unauthorized override attempt. To unlock the core console, only the software engineer knows he encryption key.";
         }
         else if (query.includes('creator') || query.includes('developer') || query.includes('author')) {
-            respuesta = "CORE_INFO: This web arcade cabinet was fully conceptualized and coded by VanneVannu in 2026.";
+            respuesta = "CORE_INFO: This web arcade cabinet was fully conceptualized and coded by VanneNavGal in 2026.";
         }
 
         output.innerText = respuesta;
@@ -417,6 +417,8 @@ function procesarConsultaIaLocal() {
         input.value = '';
     }, 400); 
 }
+
+
 
 // PUERTA TRASERA: Registra los clics encubiertos sobre el logotipo superior
 function registrarClicAdmin_Secreto() {
